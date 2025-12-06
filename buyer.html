@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KVPM Mall - Pembeli</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">KVPM Mall</div>
+    <div class="search">
+      <input id="search" placeholder="Cari produk..." />
+    </div>
+    <div class="nav-right">
+      <button class="btn secondary" onclick="location.href='seller.html'">Jadi Penjual</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="buyerSection">
+      <h2>Kedai & Produk</h2>
+      <div id="productsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> KVPM Mall — Dibangunkan untuk projek. Versi demo sahaja.
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/buyer.js"></script>
+</body>
+</html>
