@@ -16,22 +16,170 @@
       <input id="search" placeholder="Cari produk..." />
     </div>
     <div class="nav-right">
+      <button class="btn secondary" onclick="location.href='index.html'">Log Masuk</button>
       <button class="btn secondary" onclick="location.href='seller.html'">Jadi Penjual</button>
+      <button id="openCartBtn" class="cart-btn">Troli <span id="cartCount" class="badge">0</span></button>
     </div>
   </header>
 
   <main>
+    <section class="promo-banner" aria-label="Iklan pembeli">
+      <div class="promo-copy">
+        <p class="badge-text">Iklan Pembeli</p>
+        <h2>Tawaran Mingguan KVPM Mall</h2>
+        <p class="muted">Diskaun pelajar, hadiah percuma, dan add-on ringkas untuk lengkapkan pesanan anda.</p>
+        <div class="promo-actions">
+          <button type="button" class="btn small">Lihat Tawaran</button>
+          <button type="button" class="btn secondary small">Tambah Add-on</button>
+        </div>
+        <div class="promo-highlights">
+          <div class="highlight-card">
+            <strong>Bundle Jimat</strong>
+            <span class="muted">Tambah 2 produk, jimat sehingga 8%.</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Pantas Ambil</strong>
+            <span class="muted">Notifikasi siap dalam masa 24 jam.</span>
+          </div>
+        </div>
+      </div>
+      <div class="promo-cards">
+        <div class="promo-card">
+          <h4>Add-on Popular</h4>
+          <p class="muted">Bungkus hadiah, kad ucapan, dan pek penjagaan.</p>
+        </div>
+        <div class="promo-card">
+          <h4>Kupon Pelajar</h4>
+          <p class="muted">Gunakan kod KVPM10 untuk potongan RM 10.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="Penapis produk">
+      <div class="filter-group">
+        <label for="filterMinPrice">Harga Minimum (RM)</label>
+        <input id="filterMinPrice" type="number" min="0" step="0.01" placeholder="0">
+      </div>
+      <div class="filter-group">
+        <label for="filterMaxPrice">Harga Maksimum (RM)</label>
+        <input id="filterMaxPrice" type="number" min="0" step="0.01" placeholder="Tiada had">
+      </div>
+      <div class="filter-group">
+        <label>Kategori Troli</label>
+        <div id="categoryTabs" class="category-tabs">
+          <button type="button" class="category-tab active" data-category="all">Semua</button>
+          <button type="button" class="category-tab" data-category="bpp">BPP</button>
+          <button type="button" class="category-tab" data-category="bpr">BPR</button>
+          <button type="button" class="category-tab" data-category="bpm">BPM</button>
+        </div>
+      </div>
+      <label class="filter-checkbox">
+        <input id="filterInStock" type="checkbox" checked>
+        <span>Auto sembunyi produk habis stok</span>
+      </label>
+    </section>
+
     <section id="buyerSection">
       <h2>Kedai & Produk</h2>
       <div id="productsGrid" class="grid"></div>
     </section>
+
+    <section class="addon-section" aria-label="Add-on pilihan">
+      <div class="section-head">
+        <h3>Add-on Pilihan</h3>
+        <p class="muted">Pilih add-on ini semasa checkout untuk lengkapkan pembelian.</p>
+      </div>
+      <div class="addon-grid">
+        <div class="addon-card">
+          <h4>Bungkus Hadiah</h4>
+          <p class="muted">Kertas premium + reben.</p>
+          <span class="price-tag">RM 2.50</span>
+        </div>
+        <div class="addon-card">
+          <h4>Kad Ucapan</h4>
+          <p class="muted">Kad ringkas dengan mesej anda.</p>
+          <span class="price-tag">RM 1.50</span>
+        </div>
+        <div class="addon-card">
+          <h4>Pek Penjagaan</h4>
+          <p class="muted">Stiker & pembalut tambahan.</p>
+          <span class="price-tag">RM 3.00</span>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <div>
+          <p class="badge-text">Bayaran tanpa input jumlah</p>
+          <h3>Checkout & Resit</h3>
+        </div>
+        <button id="closeCheckoutBtn" class="btn secondary small">Tutup</button>
+      </header>
+
+      <div id="checkoutSummary" class="checkout-summary"></div>
+
+      <div class="form-row">
+        <label for="buyerPhone">No. Telefon Pembeli (wajib ketika bayar)</label>
+        <input id="buyerPhone" type="tel" placeholder="Contoh: 0123456789">
+      </div>
+
+      <div class="qr-row">
+        <div>
+          <h4>QR Auto Pay</h4>
+          <p class="muted">Jumlah pembayaran akan dimasukkan terus ke QR ini. Pembeli tidak perlu taip jumlah.</p>
+          <div id="qrContainer" class="qr-container"></div>
+        </div>
+        <div class="summary-side">
+          <div class="receipt-box muted">
+            <p>Semak ringkasan pesanan, kemudian klik "Sahkan & Hantar Resit". Stok akan ditolak serta-merta.</p>
+          </div>
+          <button id="confirmPaymentBtn" class="btn">Sahkan & Hantar Resit</button>
+        </div>
+      </div>
+
+      <div class="proof-section">
+        <h4>Bukti Bayaran</h4>
+        <p class="muted">Selepas bayar, ambil gambar/ss resit, kemudian muat naik bukti bayaran.</p>
+        <div id="proofUploadLinks" class="proof-links"></div>
+        <div id="proofUploadForm" class="form-row">
+          <label for="paymentProof">Muat naik bukti bayaran (gambar resit)</label>
+          <input id="paymentProof" type="file" accept="image/*">
+        </div>
+        <button id="submitProofBtn" class="btn secondary small" disabled>Submit Bukti Bayar</button>
+        <p id="proofStatus" class="muted small"></p>
+      </div>
+
+      <div id="receiptContainer" class="receipt-box" style="display:none;"></div>
+      <button id="printReceiptBtn" class="btn secondary small" style="display:none;">Cetak Resit</button>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="cart-drawer">
+    <header class="cart-header">
+      <div class="cart-header-main">
+        <button id="closeCartBtn" class="btn secondary small">Kembali</button>
+        <h3>Troli Anda</h3>
+      </div>
+      <div id="cartTabs" class="cart-tabs"></div>
+    </header>
+    <div id="cartMeta" class="cart-meta muted"></div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <span>Total: <span id="cartTotal">RM 0</span></span>
+      <button id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+
   <footer>
-    © <span id="year"></span> KVPM Mall — Dibangunkan untuk projek. Versi demo sahaja.
+    &copy; <span id="year"></span> KVPM Mall - Dibangunkan untuk projek. Versi demo sahaja.
   </footer>
 
-  <script src="js/firebase-config.js"></script>
-  <script src="js/buyer.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="qrcode.min.js"></script>
+  <script src="buyer.js"></script>
 </body>
 </html>
